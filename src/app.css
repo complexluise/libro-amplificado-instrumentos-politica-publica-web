@@ -1,0 +1,357 @@
+/* =====================================================================
+   Sistema de diseño del Estado del arte (ver DISEÑO.md).
+   Linaje: laboratorio de cocreación (grafito / papel / acento índigo,
+   Space Grotesk). Todos los colores, tamaños y tiempos salen de aquí.
+   ===================================================================== */
+:root {
+  /* ---------- Superficies ---------- */
+  --papel: #ffffff; /* superficie de lectura y paneles */
+  --fondo: #f5f5f3; /* fondo de la aplicación */
+  --hundido: #eef0ec; /* código, campos, zonas rehundidas */
+  --maquina: #f3f4f8; /* fondo de las salidas de un modelo */
+  --lienzo: #fbfbfa; /* fondo del lienzo de la red */
+
+  /* ---------- Tinta ---------- */
+  --tinta: #23262e; /* texto principal — 15,1:1 sobre papel */
+  --tinta-suave: #575d6b; /* texto secundario — 6,6:1 sobre papel, 6,0:1 sobre fondo */
+  --borde: #e1e2e6; /* divisores (decorativos) */
+  --borde-control: #868b97; /* contorno de campos y casillas — 3,4:1 sobre papel, 3,1:1 sobre fondo (WCAG 1.4.11) */
+
+  /* ---------- Acento (índigo del laboratorio) ---------- */
+  --acento: #4f46e5; /* enlaces, foco, selección — 6,3:1 sobre papel */
+  --acento-fuerte: #3730a3; /* texto sobre --acento-suave — 8,4:1 */
+  --acento-suave: #eceafd;
+  --acento-tenue: #f6f5fe;
+
+  /* ---------- Estados (con rótulo e ícono, nunca solo color) ---------- */
+  --nota: #4f46e5;
+  --nota-texto: #3730a3;
+  --nota-fondo: #f3f2fe;
+  --nota-borde: #d6d3fa;
+  --conexion: #b45309;
+  --conexion-texto: #8a3f06; /* 7,1:1 sobre --conexion-fondo */
+  --conexion-fondo: #fff8eb;
+  --conexion-borde: #f3d9a6;
+  --advertencia: #b91c1c;
+  --advertencia-texto: #991b1b; /* 7,5:1 sobre --advertencia-fondo */
+  --advertencia-fondo: #fdf0f0;
+  --advertencia-borde: #f2c4c4;
+  --error: #9b1c1c;
+
+  /* ---------- Corrientes: paleta fija validada (WCAG 1.4.11 + daltonismo). No cambiar. ---------- */
+  --c-4-1: #1f5fa8;
+  --c-4-2: #c2410c;
+  --c-4-3: #00799c;
+  --c-4-4: #9a6700;
+  --c-4-5: #b4236b;
+  --c-4-6: #3f7d20;
+  --c-4-7: #6d3fc4;
+  --c-4-8: #b42323;
+  --c-sin: #b3b3b3;
+
+  /* ---------- Red (lienzo) ---------- */
+  --arista: #b9bdc7;
+
+  /* ---------- Tipografía ---------- */
+  --fuente-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-display: "Space Grotesk Variable", var(--fuente-ui);
+  --fuente-lectura: "Literata Variable", Georgia, "Times New Roman", serif;
+  --fuente-dato: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Escala modular 1,2 (tercera menor) sobre 16 px; 13,5 se redondea hacia arriba por legibilidad. */
+  --t-0: 0.75rem; /* 12 — rótulos, insignias */
+  --t-1: 0.84375rem; /* 13,5 — interfaz densa (paneles, filtros) */
+  --t-2: 1rem; /* 16 — interfaz base */
+  --t-3: 1.1875rem; /* 19 */
+  --t-4: 1.4375rem; /* 23 */
+  --t-5: 1.75rem; /* 28 */
+  --t-6: 2.0625rem; /* 33 */
+  --t-7: 2.5rem; /* 40 */
+  --t-8: 3rem; /* 48 */
+  --t-lectura: 1.125rem; /* 18 — cuerpo del documento */
+  --interlineado-lectura: 1.7;
+  --medida: 68ch;
+
+  /* ---------- Espaciado (base 4) ---------- */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-8: 64px;
+
+  /* ---------- Radios ---------- */
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --r-pastilla: 999px;
+
+  /* ---------- Elevación ---------- */
+  --sombra-1: 0 1px 2px rgb(20 22 30 / 0.06);
+  --sombra-2: 0 2px 4px rgb(20 22 30 / 0.04), 0 6px 18px rgb(20 22 30 / 0.07);
+  --sombra-3: 0 4px 8px rgb(20 22 30 / 0.06), 0 16px 40px rgb(20 22 30 / 0.14);
+
+  /* ---------- Movimiento ---------- */
+  --dur-rapida: 120ms;
+  --dur-media: 220ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ---------- Objetivos táctiles ---------- */
+  --toque: 44px;
+  --toque-min: 32px; /* nunca menos de 24 px (WCAG 2.5.8) */
+
+  font-family: var(--fuente-ui);
+  color: var(--tinta);
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* la app ocupa la pantalla; cada panel scrollea por dentro */
+  overscroll-behavior: none;
+}
+a {
+  color: var(--acento);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--acento-fuerte);
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+::selection {
+  background: #d9d5fb;
+}
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   Componentes compartidos
+   ===================================================================== */
+
+/* Botón: secundario (contorno) por defecto; .btn-primario relleno. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: var(--toque);
+  padding: 0 var(--e-4);
+  font: inherit;
+  font-size: var(--t-1);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--acento);
+  text-decoration: none;
+  background: var(--papel);
+  border: 1px solid var(--acento);
+  border-radius: var(--r-m);
+  cursor: pointer;
+  transition:
+    background var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva);
+}
+.btn:hover {
+  background: var(--acento-suave);
+  color: var(--acento-fuerte);
+  text-decoration: none;
+}
+.btn-primario {
+  color: #fff;
+  background: var(--acento);
+}
+.btn-primario:hover {
+  color: #fff;
+  background: var(--acento-fuerte);
+}
+.btn-fantasma {
+  border-color: transparent;
+  color: var(--tinta);
+  background: none;
+}
+.btn-fantasma:hover {
+  background: var(--hundido);
+  color: var(--tinta);
+}
+.btn-icono {
+  width: var(--toque);
+  padding: 0;
+  font-size: var(--t-3);
+  font-weight: 400;
+}
+
+/* Botón que parece enlace (acciones en línea). */
+.enlace-btn {
+  min-height: 24px; /* WCAG 2.5.8 */
+  padding: 2px 0;
+  font: inherit;
+  text-align: left;
+  color: var(--acento);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.enlace-btn:hover {
+  color: var(--acento-fuerte);
+  text-decoration-thickness: 2px;
+}
+
+/* Chip de corriente: la única pieza que lleva el color de corriente (--c) junto a texto en tinta. */
+.chip-corriente {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 2px 11px 2px 9px;
+  font-size: var(--t-0);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--tinta);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--c) 9%, var(--papel));
+  border: 1px solid color-mix(in srgb, var(--c) 55%, var(--papel));
+  border-radius: var(--r-pastilla);
+}
+a.chip-corriente:hover {
+  color: var(--tinta);
+  border-color: var(--c);
+}
+.punto-corriente {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* Insignia: estado neutro de un trabajo. */
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 1px 9px;
+  font-size: var(--t-0);
+  line-height: 1.3;
+  color: var(--tinta-suave);
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-pastilla);
+}
+.insignia-fuerte {
+  color: var(--tinta);
+  border-color: var(--tinta);
+  font-weight: 600;
+}
+
+/* Rótulo de sección en paneles (mayúsculas espaciadas). */
+.rotulo {
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-size: var(--t-0);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+/* Cifra en monoespaciada. */
+.cifra-dato {
+  font-family: var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Campo de texto / número. */
+.campo {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--e-3);
+  font: inherit;
+  font-size: var(--t-1);
+  color: var(--tinta);
+  background: var(--papel);
+  border: 1px solid var(--borde-control);
+  border-radius: var(--r-m);
+}
+.campo:hover {
+  border-color: var(--tinta-suave);
+}
+.campo:focus-visible {
+  outline-offset: 0;
+  border-color: var(--acento);
+}
+
+/* Estados de carga, vacío y error. */
+.estado {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin: 0;
+  padding: var(--e-5);
+  font-size: var(--t-1);
+  color: var(--tinta-suave);
+}
+.estado-carga::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--acento-suave);
+  border-top-color: var(--acento);
+  border-radius: 50%;
+  animation: girar 0.9s linear infinite;
+}
+.estado-error {
+  color: var(--error);
+}
+.estado-error::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+  background: var(--error);
+  border-radius: 50%;
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
